@@ -1,0 +1,5 @@
+References,Quantity,Description,Footprint,Population
+J1,1,"60-pin IDC male header, 2x30, 2.54 mm, vertical; optional ejectors up to reserved 12 mm latch envelope; no extra mounting pegs",Connector_IDC:IDC-Header_2x30_P2.54mm_Latch12.0mm_Vertical,Required
+"J2,J3",2,"34-pin IDC male header, 2x17, 2.54 mm, vertical; optional ejectors up to reserved 12 mm latch envelope; no extra mounting pegs",Connector_IDC:IDC-Header_2x17_P2.54mm_Latch12.0mm_Vertical,As required
+J4,1,"20-pin IDC male header, 2x10, 2.54 mm, vertical; optional ejectors up to reserved 12 mm latch envelope; no extra mounting pegs",Connector_IDC:IDC-Header_2x10_P2.54mm_Latch12.0mm_Vertical,Drive 0
+"H1,H2",2,"5.3 mm unplated hole for M5 fastener; keep hardware within 12 mm diameter",MountingHole:MountingHole_5.3mm_M5,Mechanical feature

@@ -1,0 +1,13 @@
+FULL KICAD DRC NOT RUN on the compact revision 0.2 layout.
+
+The KiCad CLI checker aborts inside the sandbox. Permission to run it
+outside the sandbox was previously declined. That permission has not been
+requested again. Earlier DRC reports do not apply to this layout.
+
+Current ERC: 0 errors / 0 warnings.
+Current schematic-to-PCB pad comparison: all 148 connector pads match.
+Current native connectivity check, after ground refill: 0 unconnected items.
+Independent pad/trace/via clearance check: minimum 0.2516 mm; 0 violations.
+Open-latch courtyard gap: 5.20 mm; M5 hardware envelopes are clear.
+These independent checks do not cover zone thermals or silkscreen.
+See validation.txt for details and the command to run the full native DRC.

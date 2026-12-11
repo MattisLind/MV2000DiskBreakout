@@ -1,0 +1,7 @@
+All 148 connector pads match schematic; zero unconnected items.
+140 x 65 mm; two layers; two 5.3 mm NPTH M5 holes.
+Open-latch courtyards: minimum gap 5.20 mm; clear of M5 hardware.
+Ordinary headers and 9.5 mm latch variants have matching pads and drills.
+Independent pad/trace/via clearance check: minimum 0.2516 mm; zero violations.
+Copper edge clearance >= 0.5 mm; M5 copper keepout radius >= 6 mm.
+Full KiCad DRC, zone thermals and silkscreen still need a native check.

@@ -1,0 +1,58 @@
+MV2000DiskBreakout revision 0.2
+Checked 2026-12-11 with KiCad 10.0.5.
+
+Electrical Rules Check (erc.rpt):
+  0 errors, 0 warnings.
+
+PCB Design Rules Check:
+  Not run on this compact layout. The CLI checker aborts inside the
+  sandbox; permission to run it outside was previously declined and has
+  not been requested again. Run the native command below before fabrication.
+  The independent geometry checks below do not replace the full DRC,
+  including its zone thermal and silkscreen checks.
+
+Independent artifact comparison:
+  All 148 connector pads match the XML netlist exported from the schematic.
+  33 connected nets; 14 individually isolated NC pads.
+  Remaining connectors: J1, J2, J3 and J4. No drive-1 data nets remain.
+  All four connectors have been repositioned and the board rerouted.
+  Both GND pours were refilled. Native connectivity reports 0 unconnected items.
+  The shared control header retains pin 32 for the second drive select.
+  Exactly two copper layers, F.Cu and B.Cu.
+  Rectangular 140 x 65 mm outline; nominal board thickness 1.6 mm.
+  Exactly two M5 mounting holes, NPTH 5.3 mm.
+  Hole centres relative to upper-left board corner: (7.5,32.5) / (132.5,32.5) mm.
+  Hole spacing: 125 mm. Both layers have a 6 mm radius copper keepout.
+
+Connector fit and independent geometry checks (layout-check.txt):
+  All four footprints reserve the 12 mm ejector-latch open-arm envelopes.
+  Minimum connector courtyard separation: 5.20 mm, on 15 mm row pitch.
+  All connector courtyards are within the board and clear of M5 hardware.
+  Numbered pad positions and drill diameters match the ordinary box-header
+  and 9.5 mm latch variants in the installed KiCad library.
+  Minimum clearance between different-net pads, straight tracks and vias:
+  0.2516 mm. No violations of the 0.25 mm rule in this independent check.
+  Signal tracks >= 0.25 mm; via drills >= 0.3 mm.
+  Copper edge clearance >= 0.5 mm; hole copper keepout radius >= 6 mm.
+  Copper fills, thermals and silkscreen are outside this geometry check.
+
+Visual review:
+  Schematic PDF inspected for pin numbering, labels and notes.
+  PCB render inspected for connector placement, end holes and legends.
+
+Routing:
+  Initial signal routing with Freerouting 2.2.4, imported into KiCad.
+  Drive 1 data cables directly from motherboard J9 to the drive.
+  Ground pours on both layers, with thermal connections.
+  Signal tracks/clearance 0.25 mm; vias 0.6 mm with 0.3 mm drill.
+  Drive-0 MFM routes are approximately 54-70 mm long. Differential impedance has
+  not been specified or validated.
+
+Reproduce the native checks using kicad-cli on PATH:
+  kicad-cli sch erc MV2000DiskBreakout.kicad_sch --exit-code-violations -o build/erc.rpt
+  kicad-cli sch export netlist MV2000DiskBreakout.kicad_sch --format kicadxml -o build/netlist.xml
+  <kicad-python> tools/check_layout.py MV2000DiskBreakout.kicad_pcb build/netlist.xml
+  kicad-cli pcb drc MV2000DiskBreakout.kicad_pcb --schematic-parity --refill-zones --exit-code-violations -o build/drc.rpt
+
+These are design-file checks. No hardware continuity, powered operation,
+drive compatibility, cable keying, or chassis fit has been tested.
