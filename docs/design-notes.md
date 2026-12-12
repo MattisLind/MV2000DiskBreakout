@@ -12,12 +12,13 @@ The motherboard signal assignments come from DEC,
 - §3.8.13, pp. 3-197–3-198: MFM disk interface and original enclosure/power limits.
 - §8.2.2, p. 8-5: RX33 jumper configuration, including mode and termination.
 
-The connector-to-connector mapping follows Steven M. Schweda's
+The connector-to-connector mapping is based on Steven M. Schweda's
 [*VAXstation 2000 Disk Cables*, 3 June 1999](https://antinode.info/dec/disk_cable.html),
-particularly cable 17-01107-02 and the explanation of the expansion adapter's
-30/32 swap. [VaxArchive's pinout](https://www.vaxarchive.org/hardware/vs2000/index.html)
-was used as a secondary cross-check; its generic connector lists contain
-inconsistencies, so the DEC tables and measured cable mapping take precedence.
+particularly cable 17-01107-02. The breakout moves the two hard-disk select
+lines to the first and second ST506 select positions, as defined in
+[Seagate's ST251 OEM Manual, Table 1](https://www.bitsavers.org/pdf/seagate/mfm/ST-251/36016-001A_ST251_OEM_Manual_198511.pdf#page=15).
+[VaxArchive's pinout](https://www.vaxarchive.org/hardware/vs2000/index.html)
+was used as a secondary cross-check of the motherboard connections.
 
 This adapter replaces the passive fan-out wiring. It does not emulate drives,
 alter the controller, supply drive power, or implement the original external
@@ -67,15 +68,17 @@ signal. No PC cable twist or generic PC drive conversion is implemented.
 | 20 | 41 | RDINDEX |
 | 22 | 42 | RDRDY |
 | 24 | 44 | RDSTEP |
-| 30 | 45 | RDSEL0, drive 0, DS3 |
-| 32 | 47 | RDSEL1, drive 1, DS4 |
+| 26 | 45 | RDSEL0, DUA0, first jumper position |
+| 28 | 47 | RDSEL1, DUA1, second jumper position |
 | 34 | 49 | RDDIR |
 
-J3 odd pins are GND; 16, 26 and 28 are NC. DS3 and DS4 are **one-based**
-ST506 jumper names. A drive labelled with zero-based DS0–DS3 numbering uses
-its corresponding third or fourth select instead. Follow the actual drive
-manual and connector pin numbers. Both drives share one straight daisy-chain
-control cable; only its final drive retains control-bus termination.
+J3 odd pins are GND. Pins 16, 30 and 32 are NC. For DUA0 and DUA1, use DS0
+and DS1 on drives labeled DS0–DS3, or DS1 and DS2 on drives labeled DS1–DS4.
+Use the jumper that selects the documented physical pin for each drive.
+The factory harness selects both drives on pin 30 at the drive end by swapping
+pins 30 and 32 on the expansion branch. Rejumper drives from the factory
+configuration for this breakout. Both drives share one straight daisy-chain
+control cable with termination at the final drive.
 
 | Drive data J4 pin | Host J1 pin | Signal |
 | ---: | ---: | --- |

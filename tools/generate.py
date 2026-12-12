@@ -50,15 +50,16 @@ HOST.update({2:'RX_LOSPEED', 4:'RX_INDEX', 6:'RX_SEL0', 10:'RX_MOTOR_ON',
              26:'RX_HEAD0', 28:'RX_READY', 29:'RD_HEAD3', 30:'RD_HEAD2',
              32:'RD_WRITE_GATE', 33:'RD_SEEK_COMPLETE', 35:'RD_TRACK0',
              36:'RD_WRITE_FAULT', 38:'RD_HEAD0', 39:'RD_HEAD1', 41:'RD_INDEX',
-             42:'RD_READY', 44:'RD_STEP', 45:'RD_SEL0_DS3', 47:'RD_SEL1_DS4',
+             42:'RD_READY', 44:'RD_STEP', 45:'RD_SEL0', 47:'RD_SEL1',
              49:'RD_DIR', 50:'RD0_SELECTED', 55:'RD0_WRITE_P', 56:'RD0_WRITE_N',
              58:'RD0_READ_P', 59:'RD0_READ_N'})
 
 # Wire mappings from original cable 17-01107-02, Steven M. Schweda, 1999.
+# The breakout routes RDSEL0 and RDSEL1 to the first two ST506 select positions.
 FLOPPY_MAP = {2:2, 8:4, 10:6, 16:10, 18:12, 20:14, 22:16,
               24:18, 26:20, 28:22, 30:24, 32:26, 34:28}
 CONTROL_MAP = {2:29, 4:30, 6:32, 8:33, 10:35, 12:36, 14:38,
-               18:39, 20:41, 22:42, 24:44, 30:45, 32:47, 34:49}
+               18:39, 20:41, 22:42, 24:44, 26:45, 28:47, 34:49}
 DATA0_MAP = {1:50, 13:55, 14:56, 17:58, 18:59}
 FLOPPY = {n:'GND' for n in range(1,35,2)}
 FLOPPY.update({n:HOST[h] for n,h in FLOPPY_MAP.items()})
@@ -164,7 +165,7 @@ def schematic(out, lib):
     notes=[
         ('HOST: straight 60-way IDC cable to motherboard J7',18,24,1.5),
         ('FLOPPY: straight cable; drive select DS0\nPin 34 = RXRDY (DEC name); check drive mode.\nPin 2 = DEC speed select; use RX33-compatible drive.',120,109,1.3),
-        ('HARD DISKS: shared, straight 34-way control cable\nData 0 drive: DS3 (pin 30); data 1 drive: DS4 (pin 32).\nNumbers above are one-based drive jumper names.\nFit control termination only at the last drive.',232,109,1.3),
+        ('HARD DISKS: shared, straight 34-way control cable\nDUA0: pin 26, first select (DS0 / DS1).\nDUA1: pin 28, second select (DS1 / DS2).\nJumper names are zero-based / one-based.\nFit control termination only at the last drive.',232,109,1.3),
         ('One RX33 + two ST506 drives maximum.\nJ1 provides data for drive 0 through J4.\nDrive 1 data cables directly to motherboard J9.\nBoth hard disks share the J3 control cable.',18,152,1.4),
         ('Signal names follow DEC; TTL polarity is unchanged.\nAll marked GND pins share the ground planes.\nNo drive power, active parts, or extra terminators.\nUse the original separate drive power harness.',18,190,1.3),
         ('M5 mounting: one hole at each short end.\n5.3 mm drill; 12 mm copper keepout diameter.\nHole centres: 125 mm apart, on board midline.\n140 x 65 mm board; dimensions are provisional.',320,184,1.3),
@@ -270,7 +271,7 @@ def board(out, lib):
     silk('MV2000 DISK BREAKOUT   /   REV '+REVISION,110,52,1.3)
     silk('J7 HOST 60',110,66.5)
     silk('RX33 FLOPPY / DS0',110,81.5)
-    silk('ST506 CONTROL / DS3 + DS4',110,96.5,1.0)
+    silk('ST506 CONTROL / DS0 + DS1 (26/28)',110,96.5,1.0)
     silk('DATA 0',110,111.5)
     silk('SEPARATE DRIVE POWER',153,112,0.9)
     for ref,x,y in MOUNTS:
@@ -318,8 +319,8 @@ def mapping_csv(out):
             mapping=rest[-1]
             for n in range(1,count+1):
                 note=''
-                if ref=='J3' and n==30: note='Drive 0 select; DS3 (one-based)'
-                if ref=='J3' and n==32: note='Drive 1 select; DS4 (one-based)'
+                if ref=='J3' and n==26: note='DUA0, first select: DS0 (zero-based) / DS1 (one-based)'
+                if ref=='J3' and n==28: note='DUA1, second select: DS1 (zero-based) / DS2 (one-based)'
                 if ref=='J2' and n==34: note='RXRDY in DEC manual; check drive configuration'
                 w.writerow([ref,value,n,mapping.get(n,'NC'),note])
 

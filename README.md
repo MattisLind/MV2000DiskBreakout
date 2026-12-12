@@ -10,7 +10,7 @@ to match mounting points inside the computer.
 | --- | --- | --- |
 | J1 | Motherboard J7 disk/floppy interface | 60-way, straight |
 | J2 | RX33-compatible floppy | 34-way, straight, DS0 |
-| J3 | Shared ST506 control for two disks | 34-way, straight, daisy chain |
+| J3 | Shared ST506 control for two disks, selects on pins 26 and 28 | 34-way, straight, daisy chain |
 | J4 | ST506 drive 0 data | 20-way, point to point |
 
 The controller supports **one floppy and two hard disks**, but **the 60-pin
@@ -39,15 +39,18 @@ Use the existing separate drive power harness. There are no power outputs or
 terminators on this adapter. The tape/SCSI interface is a separate motherboard
 connector and is outside this breakout.
 
-Use straight cables and check pin 1 at both ends. On the shared control cable,
-drive 0 selects on **pin 30 (DS3)** and drive 1 on **pin 32 (DS4)**, using
-one-based ST506 select numbering. DEC's original expansion adapter swapped
-those two lines to allow both drives to use DS3; this board exposes both
-selects directly, so the second drive must use DS4. The mapping is documented
-in the [original cable reference](https://antinode.info/dec/disk_cable.html).
-Keep the control terminator on the last drive only. Do not join the two data
-cables together. RX33 mode/speed and pin-34 behaviour must match the drive's
-configuration; a PC floppy drive is not automatically compatible.
+Use straight cables and check pin 1 at both ends. Set the hard-disk jumpers
+by the physical control pin each position selects.
+
+| Hard disk | J3 pin | Drives labeled DS0–DS3 | Drives labeled DS1–DS4 |
+| --- | ---: | --- | --- |
+| DUA0 | 26 | DS0 | DS1 |
+| DUA1 | 28 | DS1 | DS2 |
+
+The breakout uses the first and second jumper positions. Stock DEC drives
+jumpered to select on pin 30 need to be rejumpered. Keep the control terminator
+on the last hard disk and use a separate data cable for each hard disk. RX33
+mode, speed, and pin 34 behavior depend on the floppy drive configuration.
 
 The board headers mate with female IDC cable plugs. Drives with card-edge
 interfaces need the corresponding card-edge cable ends. Verify the actual
@@ -59,9 +62,8 @@ The review files are [schematic PDF](docs/schematic.pdf),
 [design notes and sources](docs/design-notes.md).
 
 ERC, schematic/PCB netlist and connectivity checks, and independent pad/trace/via
-clearance and latch-envelope checks pass. The full PCB DRC could not be run
-inside the sandbox; see the current
-[validation record](docs/validation.txt).
+clearance and latch-envelope checks pass. KiCad DRC reports two ground-thermal
+errors and four BOM-setting warnings. See the [validation record](docs/validation.txt).
 
 `tools/generate.py --out build/generated` regenerates the initial schematic,
 project, placement and router input using KiCad's Python and standard libraries.

@@ -1,13 +1,38 @@
-FULL KICAD DRC NOT RUN on the compact revision 0.2 layout.
+** Drc report for MV2000DiskBreakout.kicad_pcb **
+** Created on 2026-12-11T22:27:52 **
+** Report includes: Errors, Warnings **
 
-The KiCad CLI checker aborts inside the sandbox. Permission to run it
-outside the sandbox was previously declined. That permission has not been
-requested again. Earlier DRC reports do not apply to this layout.
+** Found 2 DRC violations **
+[starved_thermal]: Thermal relief connection to zone incomplete (layer B.Cu; 1 spokes connected to isolated island)
+    Local override; error
+    @(40.5000 mm, 50.5000 mm): Zone 'GND / B.Cu' [/GND] on B.Cu, priority 0
+    @(73.1700 mm, 61.0000 mm): PTH pad 1 [/GND] of J1
+[starved_thermal]: Thermal relief connection to zone incomplete (layer B.Cu; 2 spokes connected to isolated island)
+    Local override; error
+    @(40.5000 mm, 50.5000 mm): Zone 'GND / B.Cu' [/GND] on B.Cu, priority 0
+    @(98.5700 mm, 61.0000 mm): PTH pad 21 [/GND] of J1
 
-Current ERC: 0 errors / 0 warnings.
-Current schematic-to-PCB pad comparison: all 148 connector pads match.
-Current native connectivity check, after ground refill: 0 unconnected items.
-Independent pad/trace/via clearance check: minimum 0.2516 mm; 0 violations.
-Open-latch courtyard gap: 5.20 mm; M5 hardware envelopes are clear.
-These independent checks do not cover zone thermals or silkscreen.
-See validation.txt for details and the command to run the full native DRC.
+** Found 0 unconnected pads **
+
+** Found 4 Footprint errors **
+[footprint_symbol_mismatch]: Footprint attributes don't match symbol: 'Exclude from bill of materials' settings differ
+    Local override; warning
+    @(73.1700 mm, 61.0000 mm): Footprint J1
+[footprint_symbol_mismatch]: Footprint attributes don't match symbol: 'Exclude from bill of materials' settings differ
+    Local override; warning
+    @(89.6800 mm, 76.0000 mm): Footprint J2
+[footprint_symbol_mismatch]: Footprint attributes don't match symbol: 'Exclude from bill of materials' settings differ
+    Local override; warning
+    @(89.6800 mm, 91.0000 mm): Footprint J3
+[footprint_symbol_mismatch]: Footprint attributes don't match symbol: 'Exclude from bill of materials' settings differ
+    Local override; warning
+    @(98.5700 mm, 106.0000 mm): Footprint J4
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

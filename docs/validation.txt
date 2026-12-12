@@ -4,12 +4,11 @@ Checked 2026-12-11 with KiCad 10.0.5.
 Electrical Rules Check (erc.rpt):
   0 errors, 0 warnings.
 
-PCB Design Rules Check:
-  Not run on this compact layout. The CLI checker aborts inside the
-  sandbox; permission to run it outside was previously declined and has
-  not been requested again. Run the native command below before fabrication.
-  The independent geometry checks below do not replace the full DRC,
-  including its zone thermal and silkscreen checks.
+PCB Design Rules Check (drc.rpt):
+  2 bottom-layer ground-thermal errors at J1 pins 1 and 21.
+  4 schematic parity warnings for J1–J4 BOM exclusion settings.
+  0 unconnected pads. The same errors and warnings were present before
+  moving the two select lines.
 
 Independent artifact comparison:
   All 148 connector pads match the XML netlist exported from the schematic.
@@ -17,7 +16,8 @@ Independent artifact comparison:
   Remaining connectors: J1, J2, J3 and J4. No drive-1 data nets remain.
   All four connectors have been repositioned and the board rerouted.
   Both GND pours were refilled. Native connectivity reports 0 unconnected items.
-  The shared control header retains pin 32 for the second drive select.
+  DUA0 reaches J3 pin 26 from J1 pin 45. DUA1 reaches J3 pin 28 from J1 pin 47.
+  J3 pins 30 and 32 are isolated.
   Exactly two copper layers, F.Cu and B.Cu.
   Rectangular 140 x 65 mm outline; nominal board thickness 1.6 mm.
   Exactly two M5 mounting holes, NPTH 5.3 mm.
@@ -42,6 +42,7 @@ Visual review:
 
 Routing:
   Initial signal routing with Freerouting 2.2.4, imported into KiCad.
+  The two drive-select traces were rerouted on B.Cu.
   Drive 1 data cables directly from motherboard J9 to the drive.
   Ground pours on both layers, with thermal connections.
   Signal tracks/clearance 0.25 mm; vias 0.6 mm with 0.3 mm drill.
@@ -52,7 +53,7 @@ Reproduce the native checks using kicad-cli on PATH:
   kicad-cli sch erc MV2000DiskBreakout.kicad_sch --exit-code-violations -o build/erc.rpt
   kicad-cli sch export netlist MV2000DiskBreakout.kicad_sch --format kicadxml -o build/netlist.xml
   <kicad-python> tools/check_layout.py MV2000DiskBreakout.kicad_pcb build/netlist.xml
-  kicad-cli pcb drc MV2000DiskBreakout.kicad_pcb --schematic-parity --refill-zones --exit-code-violations -o build/drc.rpt
+  kicad-cli pcb drc MV2000DiskBreakout.kicad_pcb --schematic-parity --exit-code-violations -o build/drc.rpt
 
 These are design-file checks. No hardware continuity, powered operation,
 drive compatibility, cable keying, or chassis fit has been tested.
